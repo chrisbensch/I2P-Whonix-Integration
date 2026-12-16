@@ -21,12 +21,15 @@ main() {
 #apt -y install /tmp/i2pd.deb
 
 # Install i2pd Debian repo
-sudo apt update
-sudo apt -y install i2pd
+apt update
+apt -y install i2pd
 systemctl stop i2pd
 
 # Get reseed https://checki2p.com
-wget -qO /etc/i2pd/reseed.su3 https://checki2p.com/api/download/reseed_diva_exchange.su3
+wget -qO /tmp/reseed.su3 https://checki2p.com/api/download/reseed_diva_exchange.su3
+
+cp /tmp/reseed.su3 /etc/i2pd/reseed.su3
+chmod 777 /etc/i2pd/reseed.su3
 
 apt-get update
 # Firefox is only for testing the i2pd router, delete once you're happy
