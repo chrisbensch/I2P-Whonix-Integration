@@ -13,11 +13,20 @@ main() {
 
 # Install i2pd Debian
 #wget -qO /tmp/i2pd.deb https://github.com/PurpleI2P/i2pd/releases/download/2.43.0/i2pd_2.43.0-1bullseye1_amd64.deb
-I2PD_URL=$(wget -qO - https://api.github.com/repos/purplei2p/i2pd/releases/latest | grep 'bookworm' | grep 'amd64' | grep 'browser_download_url' | cut -d'"' -f 4)
-wget -qO /tmp/i2pd.deb $I2PD_URL
 
-apt -y install /tmp/i2pd.deb
+# Install PurpleI2PD amd64
+#I2PD_URL=$(wget -qO - https://api.github.com/repos/purplei2p/i2pd/releases/latest | grep 'bookworm' | grep 'amd64' | grep 'browser_download_url' | cut -d'"' -f 4)
+#wget -qO /tmp/i2pd.deb $I2PD_URL
+
+#apt -y install /tmp/i2pd.deb
+
+# Install i2pd Debian repo
+sudo apt update
+sudo apt -y install i2pd
 systemctl stop i2pd
+
+# Get reseed https://checki2p.com
+wget -qO /etc/i2pd/reseed.su3 https://checki2p.com/api/download/reseed_diva_exchange.su3
 
 apt-get update
 # Firefox is only for testing the i2pd router, delete once you're happy
