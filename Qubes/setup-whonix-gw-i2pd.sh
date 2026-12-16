@@ -11,12 +11,15 @@ cd "$(dirname "$0")"
 
 main() {
 
+# Update and clean packages
+apt update && apt -y dist-upgrade && apt -y autoremove
+
 # Install i2pd
-sudo apt update && sudo apt -y install i2pd
+apt -y install i2pd
 systemctl stop i2pd
 
 # Firefox is only for testing the i2pd router console
-apt-get -y --no-install-recommends install firefox-esr
+apt -y --no-install-recommends install firefox-esr
 
 # Create .i2pd skeleton for new users
 cp -r /etc/i2pd /etc/skel/.i2pd
@@ -39,9 +42,9 @@ echo "NO_NAT_USERS+=\" $(id -u i2pd)\"" >> /etc/whonix_firewall.d/30_whonix_gate
 # Allow Whonix GW to receive connections from i2pd tunnels
 #echo "EXTERNAL_OPEN_PORTS+=\" 38473 \"" >> /etc/whonix_firewall.d/30_whonix_gateway_default.conf
 
-# Restart the Whonix firewall and start i2pd
+# Restart the Whonix firewall and enable i2pd
 /usr/bin/whonix_firewall
-systemctl start i2pd
+systemctl enable i2pd
 
 }
 
