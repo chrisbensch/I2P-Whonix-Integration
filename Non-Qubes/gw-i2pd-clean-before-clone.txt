@@ -1,0 +1,7 @@
+Double check datadir before.
+
+sudo systemctl stop i2pd && sudo rm -f -- \
+  /var/lib/i2pd/router.keys \
+  /var/lib/i2pd/router.info \
+  /var/lib/i2pd/ntcp2.keys \
+  /var/lib/i2pd/ssu2.keys
